@@ -5,13 +5,12 @@ export const DatabaseConfig = registerAs(
   'database',
   (): PostgresConnectionOptions => ({
     type:
-      (process.env.DATABASE_TYPE as PostgresConnectionOptions['type']) ??
-      'postgres',
-    host: process.env.DATABASE_HOST,
-    port: Number(process.env.DATABASE_PORT),
-    username: process.env.DATABASE_USERNAME,
-    password: process.env.DATABASE_PASSWORD,
-    database: process.env.DATABASE_NAME,
-    synchronize: process.env.DATABASE_SYNCHRONIZE === 'true',
+      (process.env.DB_TYPE as PostgresConnectionOptions['type']) ?? 'postgres',
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    username: process.env.DB_USERNAME,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    synchronize: process.env.DB_SYNCHRONIZE === 'true',
   }),
 );

@@ -1,3 +1,4 @@
+import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { Tag } from 'src/tag/tag.entity';
 import { User } from 'src/user/user.entity';
 import {
@@ -11,24 +12,31 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
+@ObjectType()
 @Entity('posts')
 export class Post {
+  @Field(() => Int)
   @PrimaryGeneratedColumn()
   id: number;
 
+  @Field(() => String)
   @Column({ nullable: false })
   title: string;
 
+  @Field(() => String)
   @Column({ nullable: false })
   content: string;
 
+  @Field(() => String)
   @Column({ nullable: false })
   user_id: number;
 
+  @Field(() => User)
   @ManyToOne(() => User, (user) => user.posts)
   @JoinColumn({ name: 'user_id' })
   user: User;
 
+  @Field(() => [Tag])
   @ManyToMany(() => Tag)
   @JoinTable({
     name: 'posts_tags',
@@ -37,6 +45,7 @@ export class Post {
   })
   tags?: Tag[];
 
+  @Field(() => Date, { nullable: true })
   @CreateDateColumn()
   created_at: Date;
 }

@@ -1,5 +1,12 @@
+import { Post } from 'src/post/post.entity';
 import { Profile } from 'src/profile/profile.entity';
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  OneToMany,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity('users')
 export class User {
@@ -17,4 +24,7 @@ export class User {
 
   @OneToOne(() => Profile, (profile) => profile.user)
   profile?: Profile;
+
+  @OneToMany(() => Post, (post) => post.user)
+  posts?: Post[];
 }

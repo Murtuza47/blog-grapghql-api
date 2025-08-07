@@ -6,6 +6,9 @@ import { TagModule } from './tag/tag.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { DatabaseConfig } from './config/database.config';
+import { GraphQLModule } from '@nestjs/graphql';
+import { ApolloConfig } from './config/apollo.config';
+import { ApolloDriverConfig } from '@nestjs/apollo';
 
 @Module({
   imports: [
@@ -14,6 +17,7 @@ import { DatabaseConfig } from './config/database.config';
     PostModule,
     TagModule,
     ConfigModule.forRoot({ isGlobal: true, load: [DatabaseConfig] }),
+    GraphQLModule.forRoot<ApolloDriverConfig>(ApolloConfig),
     TypeOrmModule.forRootAsync({
       useFactory: DatabaseConfig,
     }),

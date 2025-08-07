@@ -1,3 +1,4 @@
+import * as path from 'path';
 import { registerAs } from '@nestjs/config';
 import { PostgresConnectionOptions } from 'typeorm/driver/postgres/PostgresConnectionOptions';
 
@@ -12,5 +13,6 @@ export const DatabaseConfig = registerAs(
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     synchronize: process.env.DB_SYNCHRONIZE === 'true',
+    entities: [path.resolve(__dirname, '..') + '/**/*.entity{.ts,.js}'],
   }),
 );

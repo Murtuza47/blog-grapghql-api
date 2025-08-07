@@ -1,7 +1,9 @@
+import { Post } from 'src/post/post.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
+  ManyToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
@@ -12,6 +14,9 @@ export class Tag {
 
   @Column({ nullable: false })
   name: string;
+
+  @ManyToMany(() => Post, (post) => post.tags)
+  posts?: Post[];
 
   @CreateDateColumn()
   created_at: Date;

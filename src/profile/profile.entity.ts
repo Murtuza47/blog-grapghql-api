@@ -1,6 +1,13 @@
 import { User } from 'src/user/user.entity';
-import { Column, JoinColumn, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
+@Entity('profiles')
 export class Profile {
   @PrimaryGeneratedColumn()
   id: number;

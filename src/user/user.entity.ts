@@ -30,7 +30,7 @@ export class User {
 
   @Field(() => Profile)
   @OneToOne(() => Profile, (profile) => profile.user)
-  profile?: Profile;
+  profile?: Promise<Profile>;
 
   @Field(() => [Post])
   @OneToMany(() => Post, (post) => post.user)

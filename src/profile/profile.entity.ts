@@ -15,7 +15,7 @@ export class Profile {
   @Column({ nullable: false })
   user_id: number;
 
-  @OneToOne(() => User, (user) => user.profile)
+  @OneToOne(() => User, (user) => user.profile, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id' })
   user: User;
 

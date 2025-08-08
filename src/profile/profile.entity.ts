@@ -1,4 +1,4 @@
-import { Field, Int, ObjectType, registerEnumType } from '@nestjs/graphql';
+import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { Gender } from 'src/common/enums/gender.enum';
 import { User } from 'src/user/user.entity';
 import {
@@ -8,11 +8,6 @@ import {
   OneToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-
-registerEnumType(Gender, {
-  name: 'Gender',
-  description: 'The gender of the user',
-});
 
 @ObjectType()
 @Entity('profiles')
@@ -25,6 +20,7 @@ export class Profile {
   @Column({ nullable: false })
   user_id: number;
 
+  @Field(() => User)
   @OneToOne(() => User, (user) => user.profile, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id' })
   user: User;

@@ -2,8 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from '../user.entity';
-import { CreateUserInput } from '../inputs/create-user.input';
-import { UpdateUserInput } from '../inputs/update-user.input';
+import { CreateUserInput } from '../inputTypes/create-user.input';
+import { UpdateUserInput } from '../inputTypes/update-user.input';
 
 @Injectable()
 export class UserService {

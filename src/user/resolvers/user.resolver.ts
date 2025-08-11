@@ -1,8 +1,8 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { User } from '../user.entity';
 import { UserService } from '../services/user.service';
-import { CreateUserInput } from '../inputs/create-user.input';
-import { UpdateUserInput } from '../inputs/update-user.input';
+import { CreateUserInput } from '../inputTypes/create-user.input';
+import { UpdateUserInput } from '../inputTypes/update-user.input';
 
 @Resolver(() => User)
 export class UserResolver {

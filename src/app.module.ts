@@ -9,6 +9,7 @@ import { DatabaseConfig } from './config/database.config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloConfig } from './config/apollo.config';
 import { ApolloDriverConfig } from '@nestjs/apollo';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { ApolloDriverConfig } from '@nestjs/apollo';
     TypeOrmModule.forRootAsync({
       useFactory: DatabaseConfig,
     }),
+    AuthModule,
   ],
 })
 export class AppModule {}

@@ -28,7 +28,6 @@ export class User {
   @Column({ nullable: false, unique: true })
   email: string;
 
-  @Field(() => String)
   @Column({ nullable: false })
   password: string;
 

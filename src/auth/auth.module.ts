@@ -6,6 +6,9 @@ import { UserModule } from '../user/user.module';
 import { AuthResolver } from './resolvers/auth.resolver';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from '../user/user.entity';
+import { JwtModule } from '@nestjs/jwt';
+import { AuthConfig } from 'src/config/auth.config';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   providers: [
@@ -16,6 +19,11 @@ import { User } from '../user/user.entity';
       useClass: Argon2Provider,
     },
   ],
-  imports: [TypeOrmModule.forFeature([User]), UserModule],
+  imports: [
+    UserModule,
+    JwtModule.registerAsync(AuthConfig.asProvider()),
+    ConfigModule.forFeature(AuthConfig),
+    TypeOrmModule.forFeature([User]),
+  ],
 })
 export class AuthModule {}

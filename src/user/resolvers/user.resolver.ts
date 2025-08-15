@@ -1,23 +1,23 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { User } from '../user.entity';
 import { UserService } from '../services/user.service';
 import { UpdateUserInput } from '../inputTypes/update-user.input';
+import { UserObject } from '../objectTypes/user.object';
 
-@Resolver(() => User)
+@Resolver(() => UserObject)
 export class UserResolver {
   constructor(private readonly userService: UserService) {}
 
-  @Query(() => [User], { name: 'users' })
+  @Query(() => [UserObject], { name: 'users' })
   findUsers() {
     return this.userService.findUsers();
   }
 
-  @Query(() => User, { name: 'user' })
+  @Query(() => UserObject, { name: 'user' })
   findUser(@Args('id', { type: () => Number }) id: number) {
     return this.userService.findUser(id);
   }
 
-  @Mutation(() => User, { name: 'updateUse' })
+  @Mutation(() => UserObject, { name: 'updateUse' })
   async updateUser(
     @Args('id', { type: () => Number }) id: number,
     @Args('updateUserInput') updateUserInput: UpdateUserInput,

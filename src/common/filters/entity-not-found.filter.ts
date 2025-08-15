@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { ArgumentsHost, Catch, NotFoundException } from '@nestjs/common';
 import { GqlExceptionFilter } from '@nestjs/graphql';
 import { EntityNotFoundError } from 'typeorm';

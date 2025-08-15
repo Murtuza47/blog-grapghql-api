@@ -2,11 +2,14 @@ import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { UserService } from '../services/user.service';
 import { UpdateUserInput } from '../inputTypes/update-user.input';
 import { UserObject } from '../objectTypes/user.object';
+import { UseGuards } from '@nestjs/common';
+import { AuthJwtGuard } from 'src/auth/guards/authJwt.guard';
 
 @Resolver(() => UserObject)
 export class UserResolver {
   constructor(private readonly userService: UserService) {}
 
+  @UseGuards(AuthJwtGuard)
   @Query(() => [UserObject], { name: 'users' })
   findUsers() {
     return this.userService.findUsers();

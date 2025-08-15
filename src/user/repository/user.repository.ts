@@ -17,4 +17,8 @@ export class UserRepository {
   async findUserByEmail(email: string): Promise<User | null> {
     return await this.userRepository.findOneBy({ email });
   }
+
+  async findUserById(id: number): Promise<User | null> {
+    return await this.userRepository.findOneByOrFail({ id });
+  }
 }

@@ -12,6 +12,8 @@ import { LoginInput } from '../inputTypes/login.input';
 import { JwtService } from '@nestjs/jwt';
 import { AuthConfig } from 'src/config/auth.config';
 import { ConfigType } from '@nestjs/config';
+import { IJwtPayload } from '../interface/jwtPayload.interface';
+import { TUserRequest } from '../types/userRequest.type';
 
 @Injectable()
 export class AuthService {
@@ -55,19 +57,27 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials!');
     }
 
-    const token = this.jwtService.signAsync(
-      {
-        id: user.id,
-        email: user.email,
-      },
-      {
-        secret: this.authConfig.secret,
-        expiresIn: this.authConfig.signOptions?.expiresIn,
-      },
-    );
-
+    const token = this.generateToken({ id: user.id, email: user.email });
     return {
       token,
+    };
+  }
+
+  private async generateToken(payload: IJwtPayload): Promise<string> {
+    return await this.jwtService.signAsync(payload, {
+      secret: this.authConfig.secret,
+      expiresIn: this.authConfig.signOptions?.expiresIn,
+    });
+  }
+
+  async validateJwtUser(userId: number): Promise<TUserRequest> {
+    const user = await this.userRepository.findUserById(userId);
+    if (!user) {
+      throw new UnauthorizedException('Invalid credentials!');
+    }
+    return {
+      id: user.id,
+      email: user.email,
     };
   }
 }

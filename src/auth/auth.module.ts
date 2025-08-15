@@ -9,11 +9,13 @@ import { User } from '../user/user.entity';
 import { JwtModule } from '@nestjs/jwt';
 import { AuthConfig } from 'src/config/auth.config';
 import { ConfigModule } from '@nestjs/config';
+import { JwtStrategy } from './strategies/jwt.strategy';
 
 @Module({
   providers: [
     AuthService,
     AuthResolver,
+    JwtStrategy,
     {
       provide: HashingProvider,
       useClass: Argon2Provider,

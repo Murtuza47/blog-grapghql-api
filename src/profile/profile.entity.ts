@@ -1,5 +1,6 @@
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { Gender } from 'src/common/enums/gender.enum';
+import { UserObject } from 'src/user/objectTypes/user.object';
 import { User } from 'src/user/user.entity';
 import {
   Column,
@@ -20,7 +21,7 @@ export class Profile {
   @Column({ nullable: false })
   user_id: number;
 
-  @Field(() => User)
+  @Field(() => UserObject)
   @OneToOne(() => User, (user) => user.profile, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id' })
   user: User;

@@ -1,5 +1,6 @@
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { Tag } from 'src/tag/tag.entity';
+import { UserObject } from 'src/user/objectTypes/user.object';
 import { User } from 'src/user/user.entity';
 import {
   Column,
@@ -31,7 +32,7 @@ export class Post {
   @Column({ nullable: false })
   user_id: number;
 
-  @Field(() => User)
+  @Field(() => UserObject)
   @ManyToOne(() => User, (user) => user.posts)
   @JoinColumn({ name: 'user_id' })
   user: User;

@@ -4,6 +4,8 @@ import { UpdateUserInput } from '../inputTypes/update-user.input';
 import { UserObject } from '../objectTypes/user.object';
 import { UseGuards } from '@nestjs/common';
 import { AuthJwtGuard } from 'src/auth/guards/authJwt.guard';
+import { RequestUser } from 'src/common/decorators/request_user.decorator';
+import { TRequestUser } from 'src/auth/types/requestUser.type';
 
 @Resolver(() => UserObject)
 export class UserResolver {
@@ -11,7 +13,8 @@ export class UserResolver {
 
   @UseGuards(AuthJwtGuard)
   @Query(() => [UserObject], { name: 'users' })
-  findUsers() {
+  findUsers(@RequestUser() user: TRequestUser) {
+    console.log(user);
     return this.userService.findUsers();
   }
 

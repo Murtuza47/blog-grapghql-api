@@ -5,7 +5,7 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { AuthConfig } from 'src/config/auth.config';
 import { IJwtPayload } from '../interface/jwtPayload.interface';
 import { AuthService } from '../services/auth.service';
-import { TUserRequest } from '../types/userRequest.type';
+import { TRequestUser } from '../types/requestUser.type';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -21,7 +21,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  validate(payload: IJwtPayload): Promise<TUserRequest> {
+  validate(payload: IJwtPayload): Promise<TRequestUser> {
     const { id } = payload;
     return this.authService.validateJwtUser(id);
   }

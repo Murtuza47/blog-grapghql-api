@@ -1,4 +1,4 @@
-export type TUserRequest = {
+export type TRequestUser = {
   id: number;
   email: string;
 };

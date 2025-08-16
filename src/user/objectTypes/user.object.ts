@@ -1,6 +1,7 @@
 import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { Post } from '../../post/post.entity';
 import { Profile } from '../../profile/profile.entity';
+import { Role } from 'src/common/enums/role.enum';
 
 @ObjectType()
 export class UserObject {
@@ -18,4 +19,7 @@ export class UserObject {
 
   @Field(() => [Post])
   posts?: Post[];
+
+  @Field(() => Role)
+  role?: string;
 }

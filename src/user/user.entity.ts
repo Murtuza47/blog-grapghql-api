@@ -1,3 +1,4 @@
+import { Role } from 'src/common/enums/role.enum';
 import { Post } from 'src/post/post.entity';
 import { Profile } from 'src/profile/profile.entity';
 import {
@@ -31,4 +32,7 @@ export class User {
 
   @OneToMany(() => Post, (post) => post.user)
   posts?: Post[];
+
+  @Column({ nullable: false, default: 'user', enum: Object.values(Role) })
+  role: Role;
 }
